@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma Pakel Agro Tourism & swing — kafe — Ubud</title>
+<meta name="description" content="Nikmati kopi Bali terbaik dan ayunan panorama di Uma Pakel Agro Tourism & swing, Ubud. Pesan sekarang!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #388e3c;
+  --secondary: #fbc02d;
+  --background: #fff8f0;
+  --text: #3e2723;
+  --cta: #e65100;
+  --radius: 12px;
+  --font-heading: 'Quicksand', sans-serif;
+  --font-body: 'Merriweather', serif;
+  --section-pad-mobile: 48px 16px;
+  --section-pad-desktop: 96px 24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--background);
+  color:var(--text);
+  font-size:16px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,h5{font-family:var(--font-heading);color:var(--text);}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+button{cursor:pointer;font-family:var(--font-heading);}
+
+@keyframes fadeIn{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  background:rgba(255,248,240,0.96);
+  backdrop-filter:blur(8px);
+  z-index:900;
+  border-bottom:2px solid var(--secondary);
+  font-family:var(--font-heading);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;
+}
+.nav-logo{
+  font-size:1.1rem;font-weight:700;color:var(--primary);
+  line-height:1.2;max-width:200px;
+}
+.nav-links{
+  display:none;list-style:none;gap:28px;align-items:center;
+}
+.nav-links a{
+  font-weight:600;font-size:0.95rem;color:var(--text);
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--primary);}
+.nav-cta-btn{
+  background:var(--cta);color:#fff;
+  padding:9px 20px;border-radius:999px;
+  font-weight:700;font-size:0.9rem;border:none;
+  transition:opacity 0.2s;
+}
+.nav-cta-btn:hover{opacity:0.88;}
+.hamburger{
+  background:none;border:none;
+  display:flex;flex-direction:column;gap:5px;padding:4px;
+}
+.hamburger span{
+  display:block;width:24px;height:2px;
+  background:var(--text);border-radius:2px;
+  transition:all 0.3s;
+}
+.mobile-menu{
+  display:none;flex-direction:column;
+  background:var(--background);
+  border-top:1px solid #e0d5c8;
+  padding:16px 20px;gap:12px;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  font-family:var(--font-heading);font-weight:600;
+  font-size:1rem;color:var(--text);padding:8px 0;
+  border-bottom:1px solid #e0d5c8;
+}
+.mobile-menu a:last-child{border-bottom:none;}
+
+@media(min-width:768px){
+  .nav-links{display:flex;}
+  .hamburger{display:none;}
+}
+
+/* HERO */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;
+  background:url('https://26563919.fs1.hubspotusercontent-eu1.net/hubfs/26563919/default_image.png') center/cover no-repeat;
+  padding:24px 16px;
+  padding-top:80px;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:rgba(0,0,0,0.45);
+}
+.hero-badge-img{
+  position:absolute;bottom:16px;left:16px;
+  background:rgba(0,0,0,0.6);color:#fff;
+  font-family:var(--font-heading);font-size:0.8rem;
+  padding:6px 12px;border-radius:var(--radius);
+  z-index:2;
+}
+.hero-content{
+  position:relative;z-index:2;
+  max-width:700px;
+  animation:fadeInUp 0.8s ease both;
+}
+.hero-content h1{
+  font-size:clamp(1.6rem,5vw,3.8rem);
+  color:#fff;font-weight:700;
+  line-height:1.2;margin-bottom:16px;
+}
+.hero-content p{
+  font-family:var(--font-body);
+  color:rgba(255,255,255,0.9);
+  font-size:clamp(1rem,2vw,1.2rem);
+  margin-bottom:28px;
+}
+.hero-rating{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:999px;padding:6px 16px;
+  color:#fff;font-family:var(--font-heading);
+  font-size:0.9rem;font-weight:600;margin-bottom:24px;
+}
+.stars{color:var(--secondary);letter-spacing:2px;}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;}
+.btn-primary{
+  background:var(--cta);color:#fff;
+  padding:14px 28px;border-radius:999px;
+  font-family:var(--font-heading);font-weight:700;
+  font-size:1rem;border:none;
+  transition:opacity 0.2s,transform 0.2s;
+  width:100%;
+}
+.btn-primary:hover{opacity:0.88;transform:translateY(-1px);}
+.btn-secondary{
+  background:transparent;color:#fff;
+  padding:14px 28px;border-radius:999px;
+  font-family:var(--font-heading);font-weight:700;
+  font-size:1rem;border:2px solid #fff;
+  transition:all 0.2s;
+  width:100%;
+}
+.btn-secondary:hover{background:#fff;color:var(--text);}
+@media(min-width:480px){
+  .btn-primary,.btn-secondary{width:auto;}
+}
+
+/* WL:OVERLAY:START */
+.hero-purchase-link{
+  display:block;margin-top:16px;
+  color:rgba(255,255,255,0.80);
+  font-family:var(--font-heading);font-weight:600;
+  font-size:0.88rem;text-decoration:underline;
+  cursor:pointer;background:none;border:none;
+  text-align:left;padding:0;
+}
+.hero-purchase-link:hover{color:#fff;}
+/* WL:OVERLAY:END */
+
+/* ABOUT */
+.about-section{padding:var(--section-pad-mobile);}
+.about-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr;gap:40px;
+  align-items:center;
+}
+.about-text h2{
+  font-size:clamp(1.4rem,3vw,2.2rem);
+  color:var(--primary);margin-bottom:20px;
+}
+.about-text p{
+  font-size:0.97rem;line-height:1.9;color:var(--text);
+}
+.about-visual{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+}
+.about-visual img{
+  width:100%;height:280px;object-fit:cover;
+  border-radius:var(--radius);
+}
+.about-img-badge{
+  position:absolute;bottom:12px;left:12px;
+  background:rgba(0,0,0,0.6);color:#fff;
+  font-family:var(--font-heading);font-size:0.78rem;
+  padding:5px 10px;border-radius:8px;
+}
+@media(min-width:768px){
+  .about-section{padding:var(--section-pad-desktop);}
+  .about-inner{grid-template-columns:1fr 1fr;}
+  .about-visual img{height:380px;}
+}
+
+/* MENU */
+.menu-section{
+  padding:var(--section-pad-mobile);
+  background:linear-gradient(135deg,#f1f8e9 0%,#fff8f0 100%);
+}
+.section-header{text-align:center;margin-bottom:48px;}
+.section-header h2{
+  font-size:clamp(1.4rem,3vw,2.2rem);
+  color:var(--primary);margin-bottom:12px;
+}
+.menu-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr;gap:24px;
+}
+.menu-card{
+  background:#fff;border-radius:var(--radius);
+  padding:28px 24px;
+  box-shadow:0 4px 20px rgba(56,142,60,0.08);
+  border-left:4px solid var(--secondary);
+  transition:transform 0.2s,box-shadow 0.2s;
+  animation:fadeIn 0.5s ease both;
+}
+.menu-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(56,142,60,0.14);}
+.menu-card h3{
+  font-size:1.15rem;color:var(--primary);
+  margin-bottom:10px;
+}
+.menu-card p{font-size:0.92rem;color:var(--text);}
+.menu-icon{font-size:2rem;margin-bottom:12px;}
+@media(min-width:600px){
+  .menu-grid{grid-template-columns:1fr 1fr;}
+}
+@media(min-width:1024px){
+  .menu-section{padding:var(--section-pad-desktop);}
+  .menu-grid{grid-template-columns:repeat(3,1fr);}
+}
+
+/* REVIEWS */
+.reviews-section{padding:var(--section-pad-mobile);}
+.reviews-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr;gap:24px;
+}
+.review-card{
+  background:#fff;border-radius:var(--radius);
+  padding:28px 24px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.06);
+  border-top:3px solid var(--secondary);
+  animation:fadeIn 0.5s ease both;
+}
+.review-stars{color:var(--secondary);font-size:1.1rem;margin-bottom:10px;}
+.review-text{
+  font-size:0.92rem;line-height:1.8;
+  color:var(--text);margin-bottom:16px;
+  font-style:italic;
+}
+.review-author{
+  font-family:var(--font-heading);font-weight:700;
+  color:var(--primary);font-size:0.95rem;
+}
+@media(min-width:600px){
+  .reviews-grid{grid-template-columns:1fr 1fr;}
+}
+@media(min-width:1024px){
+  .reviews-section{padding:var(--section-pad-desktop);}
+  .reviews-grid{grid-template-columns:repeat(3,1fr);}
+}
+
+/* GALLERY */
+.gallery-section{
+  padding:var(--section-pad-mobile);
+  background:#f1f8e9;
+}
+.gallery-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr;gap:16px;
+}
+.gallery-item{
+  position:relative;border-radius:var(--radius);
+  overflow:hidden;
+}
+.gallery-item img{
+  width:100%;height:220px;object-fit:cover;
+  transition:transform 0.4s;
+  border-radius:var(--radius);
+}
+.gallery-item:hover img{transform:scale(1.04);}
+.gallery-img-badge{
+  position:absolute;bottom:10px;left:10px;
+  background:rgba(0,0,0,0.6);color:#fff;
+  font-family:var(--font-heading);font-size:0.75rem;
+  padding:4px 10px;border-radius:8px;
+}
+.gallery-caption{
+  text-align:center;margin-top:24px;
+  font-family:var(--font-heading);color:var(--primary);
+  font-size:0.95rem;font-weight:600;
+}
+@media(min-width:600px){
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+}
+@media(min-width:1024px){
+  .gallery-section{padding:var(--section-pad-desktop);}
+  .gallery-grid{grid-template-columns:repeat(3,1fr);}
+  .gallery-item img{height:260px;}
+}
+
+/* HOURS & LOCATION */
+.location-section{padding:var(--section-pad-mobile);}
+.location-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr;gap:40px;
+}
+.hours-block h2,.map-block h2{
+  font-size:clamp(1.4rem,3vw,2.2rem);
+  color:var(--primary);margin-bottom:24px;
+}
+.hours-table{width:100%;border-collapse:collapse;}
+.hours-table tr{border-bottom:1px solid #e0d5c8;}
+.hours-table td{
+  padding:10px 8px;font-size:0.92rem;
+  font-family:var(--font-heading);
+}
+.hours-table td:first-child{font-weight:700;color:var(--primary);}
+.hours-table td:last-child{color:var(--text);}
+.contact-info{margin-top:24px;}
+.contact-info p{
+  font-family:var(--font-heading);font-size:0.95rem;
+  margin-bottom:10px;display:flex;align-items:flex-start;gap:10px;
+}
+.contact-info .icon{font-size:1.1rem;margin-top:2px;}
+.map-embed{
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,0.1);
+}
+.map-embed iframe{
+  width:100%;height:300px;border:none;display:block;
+}
+@media(min-width:768px){
+  .location-section{padding:var(--section-pad-desktop);}
+  .location-inner{grid-template-columns:1fr 1fr;}
+  .map-embed iframe{height:400px;}
+}
+
+/* CONTACT FORM */
+.contact-section{
+  padding:var(--section-pad-mobile);
+  background:linear-gradient(135deg,#fff8f0 0%,#f1f8e9 100%);
+}
+.contact-inner{max-width:680px;margin:0 auto;}
+.contact-inner h2{
+  font-size:clamp(1.4rem,3vw,2.2rem);
+  color:var(--primary);margin-bottom:12px;text-align:center;
+}
+.contact-inner .instruction{
+  text-align:center;font-size:0.95rem;
+  color:var(--text);margin-bottom:36px;
+}
+.form-group{margin-bottom:20px;}
+.form-group label{
+  display:block;font-family:var(--font-heading);
+  font-weight:600;font-size:0.9rem;
+  color:var(--text);margin-bottom:6px;
+}
+.form-group input,.form-group textarea{
+  width:100%;padding:13px 16px;
+  border:2px solid #e0d5c8;border-radius:var(--radius);
+  font-family:var(--font-body);font-size:0.95rem;
+  color:var(--text);background:#fff;
+  transition:border-color 0.2s;outline:none;
+}
+.form-group input:focus,.form-group textarea:focus{
+  border-color:var(--primary);
+}
+.form-group textarea{resize:vertical;min-height:120px;}
+.form-submit{
+  width:100%;padding:15px;
+  background:var(--cta);color:#fff;
+  border:none;border-radius:999px;
+  font-family:var(--font-heading);font-weight:700;
+  font-size:1rem;transition:opacity 0.2s,transform 0.2s;
+}
+.form-submit:hover{opacity:0.88;transform:translateY(-1px);}
+@media(min-width:768px){
+  .contact-section{padding:var(--section-pad-desktop);}
+}
+
+/* TRUST SIGNALS */
+.trust-section{
+  padding:48px 16px;
+  background:var(--primary);
+}
+.trust-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+}
+.trust-item{
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;gap:10px;
+}
+.trust-icon{font-size:2.2rem;}
+.trust-label{
+  font-family:var(--font-heading);font-weight:700;
+  color:#fff;font-size:0.95rem;
+}
+.trust-desc{
+  font-family:var(--font-body);color:rgba(255,255,255,0.85);
+  font-size:0.82rem;
+}
+@media(min-width:768px){
+  .trust-inner{grid-template-columns:repeat(4,1fr);}
+  .trust-section{padding:64px 24px;}
+}
+
+/* FOOTER */
+footer{
+  background:#1b1b1b;color:#e0d5c8;
+  padding:48px 16px 80px;
+}
+.footer-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr;gap:32px;
+}
+.footer-brand h3{
+  font-family:var(--font-heading);font-weight:700;
+  color:var(--secondary);font-size:1.2rem;margin-bottom:10px;
+}
+.footer-brand p{font-size:0.88rem;line-height:1.7;}
+.footer-info h4{
+  font-family:var(--font-heading);font-weight:700;
+  color:var(--secondary);margin-bottom:12px;
+}
+.footer-info p{font-size:0.88rem;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start;}
+.footer-rating{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(251,192,45,0.15);
+  border:1px solid var(--secondary);
+  border-radius:999px;padding:6px 14px;
+  margin-top:12px;
+}
+.footer-rating .stars{color:var(--secondary);}
+.footer-rating span{
+  font-family:var(--font-heading);font-weight:700;
+  color:#fff;font-size:0.88rem;
+}
+.footer-bottom{
+  max-width:1200px;margin:32px auto 0;
+  border-top:1px solid #333;padding-top:20px;
+  text-align:center;font-size:0.8rem;color:#888;
+  font-family:var(--font-heading);
+}
+@media(min-width:768px){
+  .footer-inner{grid-template-columns:1fr 1fr;}
+}
+
+/* SCROLL ANIMATION */
+.fade-in-el{
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.6s ease,transform 0.6s ease;
+}
+.fade-in-el.visible{opacity:1;transform:translateY(0);}
+
+/* WL:OVERLAY:START */
+/* URGENCY BANNER */
+.urgency-banner{
+  position:fixed;bottom:0;left:0;right:0;
+  z-index:1000;background:#48DCB1;color:#fff;
+  padding:10px 20px;
+  display:flex;align-items:center;justify-content:center;
+  gap:16px;flex-wrap:wrap;font-family:var(--font-heading);
+}
+.urgency-banner *{text-align:center;}
+.urgency-text{font-weight:600;font-size:0.9rem;color:#fff;}
+#countdown{
+  font-weight:700;font-size:0.95rem;
+  background:rgba(0,0,0,0.15);padding:4px 10px;
+  border-radius:8px;letter-spacing:1px;
+}
+.urgency-btn{
+  background:#FC814A;color:#fff;
+  font-family:var(--font-heading);font-weight:600;
+  padding:8px 18px;border-radius:var(--radius);
+  border:none;cursor:pointer;white-space:nowrap;
+  font-size:0.9rem;transition:opacity 0.2s;
+}
+.urgency-btn:hover{opacity:0.88;}
+
+/* PURCHASE MODAL */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.72);
+  z-index:9999;align-items:center;justify-content:center;
+}
+.modal-card{
+  background:#fff;border-radius:var(--radius);
+  padding:32px;max-width:420px;width:90%;
+  position:relative;animation:fadeIn 0.2s ease both;
+}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  background:none;border:none;color:#888;
+  font-size:1.4rem;cursor:pointer;line-height:1;
+}
+.modal-title{
+  font-family:var(--font-heading);font-size:1.3rem;
+  font-weight:700;color:var(--primary);margin-bottom:12px;
+}
+.modal-body{
+  font-family:var(--font-body);font-size:0.95rem;
+  color:var(--text);margin-bottom:24px;line-height:1.7;
+}
+#modal-cta-buy{
+  display:block;width:100%;padding:14px;
+  background:var(--cta);color:#fff;
+  font-family:var(--font-heading);font-weight:700;
+  font-size:1rem;border:none;border-radius:var(--radius);
+  margin-bottom:10px;cursor:pointer;
+  transition:opacity 0.2s;
+}
+#modal-cta-buy:hover{opacity:0.88;}
+#modal-cta-sales{
+  display:block;width:100%;padding:12px;
+  background:transparent;color:var(--primary);
+  font-family:var(--font-heading);font-weight:600;
+  font-size:0.95rem;border:2px solid var(--primary);
+  border-radius:var(--radius);text-align:center;
+  transition:all 0.2s;
+}
+#modal-cta-sales:hover{background:var(--primary);color:#fff;}
+/* WL:OVERLAY:END */
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">Uma Pakel Agro Tourism & swing</div>
+    <ul class="nav-links">
+      <li><a href="#tentang-kafe">Tentang</a></li>
+      <li><a href="#menu-unggulan">Menu</a></li>
+      <li><a href="#testimoni-pelanggan">Testimoni</a></li>
+      <li><a href="#galeri-foto">Galeri</a></li>
+      <li><a href="#lokasi-dan-jam-buka">Lokasi</a></li>
+      <li><a href="#ajakan-bergabung"><button class="nav-cta-btn">Pesan Sekarang</button></a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#tentang-kafe" onclick="closeMobileMenu()">Tentang</a>
+    <a href="#menu-unggulan" onclick="closeMobileMenu()">Menu</a>
+    <a href="#testimoni-pelanggan" onclick="closeMobileMenu()">Testimoni</a>
+    <a href="#galeri-foto" onclick="closeMobileMenu()">Galeri</a>
+    <a href="#lokasi-dan-jam-buka" onclick="closeMobileMenu()">Lokasi</a>
+    <a href="#ajakan-bergabung" onclick="closeMobileMenu()">Pesan Sekarang</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-badge-img">📸 Gambar bisnis Anda di sini</div>
+  <div class="hero-content">
+    <div class="hero-rating">
+      <span class="stars">★★★★★</span>
+      <span>4.4</span>
+      <span style="opacity:0.8;font-weight:400;">· 1.747 ulasan</span>
+    </div>
+    <h1>Nikmati Kopi Bali dan Ayunan Panorama</h1>
+    <p>Rasakan pengalaman unik di Uma Pakel Agro Tourism & swing, Ubud.</p>
+    <div class="hero-btns">
+      <a href="#ajakan-bergabung"><button class="btn-primary">Pesan Sekarang</button></a>
+      <a href="#menu-unggulan"><button class="btn-secondary">Lihat Menu</button></a>
+    </div>
+    <!-- WL:OVERLAY:START -->
+    <button class="hero-purchase-link" onclick="window.showModal()">🌐 Website ini tersedia untuk dibeli — klik untuk info</button>
+    <!-- WL:OVERLAY:END -->
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section fade-in-el" id="tentang-kafe">
+  <div class="about-inner">
+    <div class="about-text">
+      <h2>Tentang Kafe Kami</h2>
+      <p>Uma Pakel Agro Tourism & swing adalah destinasi unik yang menggabungkan perkebunan kopi, kafe, dan ayunan panorama di tengah lanskap hijau Ubud. Dengan suasana yang santai, ramah, dan modern, kami menawarkan pengalaman yang tak terlupakan bagi wisatawan, mahasiswa, dan kelompok. Nikmati kopi dan teh pilihan kami sambil menikmati pemandangan yang menakjubkan. Kami juga menyediakan tur singkat yang informatif untuk memperkaya kunjungan Anda.</p>
+    </div>
+    <div class="about-visual">
+      <img src="https://26563919.fs1.hubspotusercontent-eu1.net/hubfs/26563919/default_image.png" alt="Uma Pakel Agro Tourism suasana kafe">
+      <div class="about-img-badge">📸 Gambar bisnis Anda di sini</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section fade-in-el" id="menu-unggulan">
+  <div class="section-header">
+    <h2>Menu Unggulan Kami</h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-icon">☕</div>
+      <h3>Kopi Luwak</h3>
+      <p>Nikmati kopi luwak asli dengan cita rasa khas Bali.</p>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🥥</div>
+      <h3>Kopi Kelapa</h3>
+      <p>Perpaduan unik kopi dengan rasa kelapa yang menyegarkan.</p>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🍵</div>
+      <h3>Teh Pilihan</h3>
+      <p>Beragam pilihan teh dari perkebunan lokal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section fade-in-el" id="testimoni-pelanggan">
+  <div class="section-header">
+    <h2>Testimoni Pelanggan</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Ini jauh lebih baik daripada ayunan lain di area ini! Saya tidak perlu mengantri sama sekali dan membayar lebih murah daripada di ayunan lain. Ini juga tempat yang bagus untuk mencoba kopi lokal..."</p>
+      <div class="review-author">Kendra W</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Kami memesan kopi luwak... mereka menyediakan pemandu pribadi untuk menemani kami berkeliling. Mereka juga memiliki ayunan Bali. Pemandunya sangat pandai mengambil foto dan video..."</p>
+      <div class="review-author">Sathesh</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Kami mengikuti tur singkat yang sangat menyenangkan bersama seorang wanita. Setelah itu, kami ditawari teh dan kopi gratis untuk dicicipi, ditambah kopi Luwak seharga 65 ribu..."</p>
+      <div class="review-author">Laura Kattner</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section fade-in-el" id="galeri-foto">
+  <div class="section-header">
+    <h2>Galeri Foto</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://26563919.fs1.hubspotusercontent-eu1.net/hubfs/26563919/default_image.png" alt="Galeri Uma Pakel 1">
+      <div class="gallery-img-badge">📸 Gambar bisnis Anda di sini</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://26563919.fs1.hubspotusercontent-eu1.net/hubfs/26563919/default_image.png" alt="Galeri Uma Pakel 2">
+      <div class="gallery-img-badge">📸 Gambar bisnis Anda di sini</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://26563919.fs1.hubspotusercontent-eu1.net/hubfs/26563919/default_image.png" alt="Galeri Uma Pakel 3">
+      <div class="gallery-img-badge">📸 Gambar bisnis Anda di sini</div>
+    </div>
+  </div>
+  <p class="gallery-caption">Lihat momen indah di Uma Pakel Agro Tourism & swing.</p>
+</section>
+
+<!-- HOURS & LOCATION -->
+<section class="location-section fade-in-el" id="lokasi-dan-jam-buka">
+  <div class="location-inner">
+    <div class="hours-block">
+      <h2>Lokasi dan Jam Buka</h2>
+      <table class="hours-table">
+        <tr><td>Senin</td><td>8AM – 6PM</td></tr>
+        <tr><td>Selasa</td><td>8AM – 6PM</td></tr>
+        <tr><td>Rabu</td><td>8AM – 6PM</td></tr>
+        <tr><td>Kamis</td><td>8AM – 6PM</td></tr>
+        <tr><td>Jumat</td><td>8AM – 6PM</td></tr>
+        <tr><td>Sabtu</td><td>8AM – 6PM</td></tr>
+        <tr><td>Minggu</td><td>8AM – 6PM</td></tr>
+      </table>
+      <div class="contact-info">
+        <p><span class="icon">📍</span><span>H75J+C64, Jl. Raya Tegallalang 80561 Gianyar Regency Indonesia</span></p>
+        <p><span class="icon">📞</span><a href="tel:+628123838702">+62 812-3838-702</a></p>
+      </div>
+    </div>
+    <div class="map-block">
+      <h2>Temukan Kami</h2>
+      <div class="map-embed">
+        <iframe src="https://maps.google.com/maps?q=-8.4417654,115.2805841&z=16&output=embed" allowfullscreen loading="lazy" title="Lokasi Uma Pakel Agro Tourism"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST SIGNALS -->
+<section class="trust-section fade-in-el">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-icon">🌿</div>
+      <div class="trust-label">Perkebunan Asli</div>
+      <div class="trust-desc">Kopi dari kebun sendiri, segar dan autentik</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🎡</div>
+      <div class="trust-label">Ayunan Panorama</div>
+      <div class="trust-desc">Pengalaman ayunan dengan pemandangan Ubud</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">📸</div>
+      <div class="trust-label">Pemandu Foto</div>
+      <div class="trust-desc">Pemandu berpengalaman siap mengabadikan momen</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">⭐</div>
+      <div class="trust-label">4.4 Rating</div>
+      <div class="trust-desc">Dipercaya lebih dari 1.747 pengunjung</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact-section fade-in-el" id="ajakan-bergabung">
+  <div class="contact-inner">
+    <h2>Hubungi Kami</h2>
+    <p class="instruction">Isi formulir untuk pertanyaan atau reservasi.</p>
+    <form id="contact-form" action="#" novalidate>
+      <div class="form-group">
+        <label for="name">Nama Lengkap</label>
+        <input type="text" id="name" name="name" placeholder="Nama Anda" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="email@contoh.com" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Nomor Telepon</label>
+        <input type="tel" id="phone" name="phone" placeholder="+62 ...">
+      </div>
+      <div class="form-group">
+        <label for="message">Pesan</label>
+        <textarea id="message" name="message" placeholder="Tulis pesan atau pertanyaan Anda di sini..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Kirim Pesan</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>Uma Pakel Agro Tourism & swing</h3>
+      <p>Destinasi kafe, perkebunan kopi, dan ayunan panorama di jantung Ubud, Bali. Pengalaman tak terlupakan menanti Anda.</p>
+      <div class="footer-rating">
+        <span class="stars">★★★★★</span>
+        <span>4.4 · 1.747 ulasan</span>
+      </div>
+    </div>
+    <div class="footer-info">
+      <h4>Informasi Kontak</h4>
+      <p>📍 H75J+C64, Jl. Raya Tegallalang 80561 Gianyar Regency Indonesia</p>
+      <p>📞 <a href="tel:+628123838702" style="color:var(--secondary);">+62 812-3838-702</a></p>
+      <p>🕐 Setiap Hari: 8AM – 6PM</p>
+      <p>
+        <a href="https://maps.google.com/maps?q=-8.4417654,115.2805841" target="_blank" rel="noopener" style="color:var(--secondary);font-family:var(--font-heading);font-weight:600;">
+          🗺️ Buka di Google Maps
+        </a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Uma Pakel Agro Tourism & swing · Ubud, Bali, Indonesia</p>
+  </div>
+</footer>
+
+<!-- WL:OVERLAY:START -->
+<!-- URGENCY BANNER -->
+<div class="urgency-banner" id="urgency-banner">
+  <span class="urgency-text">⏳ Website ini akan segera kedaluwarsa — ambil sekarang sebelum terlambat!</span>
+  <span id="countdown">00d 00h 00m 00s</span>
+  <button class="urgency-btn" onclick="window.showModal()">Dapatkan Website Ini</button>
+</div>
+<!-- WL:OVERLAY:END -->
+
+<!-- WL:OVERLAY:START -->
+<!-- PURCHASE MODAL -->
+<div class="modal-overlay" id="purchase-modal">
+  <div class="modal-card">
+    <button class="modal-close" id="modal-close-btn" aria-label="Tutup">×</button>
+    <div class="modal-title">Website Ini Tersedia untuk Dibeli</div>
+    <p class="modal-body">Formulir kontak ini akan aktif setelah Anda memiliki website ini. Dapatkan website profesional untuk bisnis Anda dan mulai terima reservasi online hari ini!</p>
+    <button id="modal-cta-buy">Saya Ingin Website Ini</button>
+    <a id="modal-cta-sales" href="mailto:team@kamkod.com?subject=Website%20Uma%20Pakel%20Agro%20Tourism%20%26%20swing%20%E2%80%94%20ChIJAz6iTX4i0i0R4w3PFrlE2Wc" target="_blank">Bicara dengan Tim Kami</a>
+  </div>
+</div>
+<!-- WL:OVERLAY:END -->
+
+<script>
+// NAV HAMBURGER
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+function closeMobileMenu() {
+  mobileMenu.classList.remove('open');
+}
+
+// SCROLL ANIMATION
+const fadeEls = document.querySelectorAll('.fade-in-el');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+fadeEls.forEach(el => observer.observe(el));
+</script>
+
+<!-- WL:OVERLAY:START -->
+<script>
+// MODAL FUNCTIONS
+window.showModal = function() {
+  document.getElementById('purchase-modal').style.display = 'flex';
+};
+function hideModal() {
+  document.getElementById('purchase-modal').style.display = 'none';
+  const b = document.getElementById('modal-cta-buy');
+  b.disabled = false; b.style.opacity = '1';
+}
+
+// DISMISS
+document.getElementById('modal-close-btn').addEventListener('click', hideModal);
+document.getElementById('purchase-modal').addEventListener('click', function(e) {
+  if (e.target === this) hideModal();
+});
+
+// CONTACT FORM SUBMIT
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  window.showModal();
+});
+
+// MODAL CTA BUY
+document.getElementById('modal-cta-buy').addEventListener('click', () => {
+  window.open(
+    'https://hook.eu1.make.com/jw5r2h7rgemanpjuplbn6qkvu68eh2dl'
+    + '?event=render_purchase_page'
+    + '&place_id=ChIJAz6iTX4i0i0R4w3PFrlE2Wc',
+    '_blank'
+  );
+});
+
+// COUNTDOWN
+const expiry = 1778577777;
+function updateCountdown(){
+  const diff = Math.max(0, expiry - Math.floor(Date.now()/1000));
+  const d=Math.floor(diff/86400),h=Math.floor((diff%86400)/3600),
+        m=Math.floor((diff%3600)/60),s=diff%60;
+  const el=document.getElementById('countdown');
+  if(el) el.textContent=String(d).padStart(2,'0')+'d '
+    +String(h).padStart(2,'0')+'h '
+    +String(m).padStart(2,'0')+'m '
+    +String(s).padStart(2,'0')+'s';
+  setTimeout(updateCountdown,1000);
+}
+updateCountdown();
+</script>
+<!-- WL:OVERLAY:END -->
+
+<!-- WL:OVERLAY:START -->
+<script>
+(function(){
+  const sid=([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>
+    (c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+  function track(t){
+    try{fetch('https://hook.eu1.make.com/gon2a3yj5xjuidxlvh8i8zxno0qo54qn',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({place_id:'ChIJAz6iTX4i0i0R4w3PFrlE2Wc',
+        event_type:t,session_id:sid,
+        timestamp:Math.floor(Date.now()/1000),
+        referrer:document.referrer||'direct',
+        user_agent:navigator.userAgent,language:navigator.language})
+    });}catch(e){}
+  }
+  track('visit');
+  const orig=window.showModal;
+  if(typeof orig==='function'){
+    window.showModal=function(){track('modal_open');orig.apply(this,arguments);};
+  } else {
+    const m=document.getElementById('purchase-modal');
+    if(m) new MutationObserver(ms=>ms.forEach(mu=>{
+      if(mu.attributeName==='style'&&m.style.display==='flex')track('modal_open');
+    })).observe(m,{attributes:true});
+  }
+})();
+</script>
+<!-- WL:OVERLAY:END -->
+
+</body>
+</html>
